@@ -1,0 +1,11 @@
+# Runtime state, compiled artifacts, cold skill vault, quarantine graveyard, and dynamic inbox drops
+state/
+bin/
+skills-vault/
+dist/
+_graveyard/
+inbox/*
+!inbox/README.md
+__pycache__/
+*.pyc
+.DS_Store

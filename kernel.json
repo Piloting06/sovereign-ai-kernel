@@ -1,0 +1,106 @@
+{
+  "version": "2.0.0",
+  "name": "sovereign-ai-kernel",
+  "owner": "Piloting06",
+  "anchors": {
+    "AI_CORE": "~/.ai-core",
+    "AI_WORKSPACE": "~/workspace",
+    "AI_MEMORY": "~/.ai-core/memory"
+  },
+  "budgets": {
+    "agents_md_max_lines": 80,
+    "single_rule_max_lines": 120,
+    "resident_tokens_max": 3800,
+    "stale_verification_days": 120
+  },
+  "whitelist_root_entries": [
+    ".git",
+    ".github",
+    ".gitignore",
+    "AGENTS.md",
+    "CONSTITUTION.md",
+    "LICENSE",
+    "README.md",
+    "assets",
+    "bootstrap.sh",
+    "kernel.json",
+    "bin",
+    "dist",
+    "docs",
+    "hooks",
+    "inbox",
+    "memory",
+    "rules",
+    "scripts",
+    "skills-active",
+    "skills-vault",
+    "state",
+    "tests",
+    "_graveyard"
+  ],
+  "protected_paths": [
+    "CONSTITUTION.md",
+    "AGENTS.md",
+    "kernel.json",
+    "rules",
+    "docs/adr",
+    "scripts",
+    "hooks"
+  ],
+  "pinned_skills": [
+    "architecture-decision-records",
+    "code-review-discipline"
+  ],
+  "gc": {
+    "inactive_skill_days": 60,
+    "telemetry_warmup_days": 60,
+    "graveyard_retention_days": 90,
+    "merged_inbox_retention_days": 7,
+    "client_cache_alert_gb": 15.0,
+    "client_cache_targets": [
+      {
+        "id": "codex-archived-sessions",
+        "path": "~/.codex/archived_sessions",
+        "retention_days": 90,
+        "glob": "rollout-*",
+        "description": "Archived Codex rollouts older than 90 days"
+      },
+      {
+        "id": "claude-old-transcripts",
+        "path": "~/.claude/projects",
+        "mode": "recursive_files",
+        "glob": "*.jsonl",
+        "exclude_dirs": ["memory"],
+        "retention_days": 30,
+        "description": "Expired Claude session transcripts (strictly preserving memory/)"
+      }
+    ]
+  },
+  "clients": {
+    "antigravity": {
+      "skills_dir": "~/.agents/skills",
+      "rules_dir": "~/.gemini/config/plugins/migrated-settings/rules",
+      "mode": "symlink_rules"
+    },
+    "claude": {
+      "skills_dir": "~/.claude/skills",
+      "entrypoint": "~/.claude/CLAUDE.md",
+      "mode": "compiled_pointer"
+    },
+    "codex": {
+      "skills_dir": "~/.codex/skills",
+      "entrypoint": "~/.codex/AGENTS.md",
+      "mode": "compiled_pointer"
+    },
+    "cursor": {
+      "skills_dir": "~/.cursor/skills",
+      "rules_dir": "~/.cursor/rules",
+      "entrypoint": "~/.cursor/rules/ai-core-kernel.mdc",
+      "mode": "compiled_mdc"
+    },
+    "zcode": {
+      "skills_dir": "~/.zcode/skills",
+      "mode": "skills_only"
+    }
+  }
+}

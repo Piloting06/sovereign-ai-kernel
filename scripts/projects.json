@@ -1,0 +1,15 @@
+{
+  "workbenches": {
+    "default": {
+      "path": "~/workspace",
+      "repos": [
+        {
+          "name": "Example App",
+          "path": "~/workspace/example-app"
+        }
+      ]
+    }
+  },
+  "sites": [],
+  "deadlines": []
+}
