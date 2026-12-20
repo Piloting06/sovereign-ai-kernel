@@ -21,6 +21,7 @@
     "CONSTITUTION.md",
     "LICENSE",
     "README.md",
+    "README.zh-CN.md",
     "assets",
     "bootstrap.sh",
     "kernel.json",

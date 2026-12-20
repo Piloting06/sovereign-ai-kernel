@@ -1,6 +1,9 @@
 # Sovereign AI Kernel
 
-**A vendor-neutral, zero-dependency control plane for multi-client AI engineering.**
+English | [简体中文](README.zh-CN.md)
+
+**A vendor-neutral, zero-dependency control plane for multi-client AI engineering.**  
+<sub>一套零第三方依赖、跨客户端编译的个人主权 AI 内核：将规则、记忆路由、分层技能、不可变 ADR 与确定性脚本收口于单一真源。</sub>
 
 [![CI](https://github.com/Piloting06/sovereign-ai-kernel/actions/workflows/ci.yml/badge.svg)](https://github.com/Piloting06/sovereign-ai-kernel/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B%20stdlib%20only-0f172a?style=flat-square)
